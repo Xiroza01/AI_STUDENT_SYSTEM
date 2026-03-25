@@ -9,7 +9,7 @@ def create_app(test_config=None):
         DATABASE=os.path.join(app.instance_path, 'ai_student.sqlite'),
         MAX_CONTENT_LENGTH=16 * 1024 * 1024, # 16 MB max upload size
         UPLOAD_FOLDER=os.path.join(app.root_path, 'static', 'uploads')
-    )git add .
+    )
     if test_config is None:
         # load the instance config, if it exists, when not testing
         app.config.from_pyfile('config.py', silent=True)
