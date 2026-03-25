@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student LMS - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        {% if g.user %}
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>AI LMS</h2>
+            </div>
+            <nav class="sidebar-nav">
+                {% if g.user['role'] == 'admin' %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="nav-item">Dashboard</a>
+                    <a href="{{ url_for('admin.manage_students') }}" class="nav-item">Manage Students</a>
+                {% else %}
+                    <a href="{{ url_for('student.dashboard') }}" class="nav-item">My Dashboard</a>
+                {% endif %}
+                <a href="{{ url_for('materials.index') }}" class="nav-item">Study Materials</a>
+                <a href="{{ url_for('chatbot.index') }}" class="nav-item">AI Guidance</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="user-role">{{ g.user['role']|capitalize }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="btn-logout">Logout</a>
+            </div>
+        </aside>
+        {% endif %}
+
+        <main class="main-content {% if not g.user %}full-width{% endif %}">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>{% block header %}{% endblock %}</h1>
+                </div>
+                {% if g.user %}
+                <div class="header-user">
+                    <span>Welcome, {{ g.user['username'] }}</span>
+                </div>
+                {% endif %}
+            </header>
+
+            <div class="content-body">
+                {% for message in get_flashed_messages() %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+                
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

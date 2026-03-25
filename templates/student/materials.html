@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Study Materials{% endblock %}
+{% block header %}Study Materials Hub{% endblock %}
+
+{% block content %}
+<div class="materials-header mb-4">
+    <p>Browse and download study materials uploaded by your instructors.</p>
+</div>
+
+<div class="materials-grid">
+    {% for material in materials %}
+    <div class="material-card glass-panel">
+        <div class="material-icon">📄</div>
+        <div class="material-info">
+            <h3>{{ material.title }}</h3>
+            <span class="badge badge-secondary">{{ material.subject }}</span>
+            <p class="upload-date">Uploaded: {{ material.upload_date.strftime('%Y-%m-%d') if material.upload_date else 'Unknown Date' }}</p>
+        </div>
+        <div class="material-actions">
+            <a href="{{ url_for('materials.download_material', filename=material.filename) }}" class="btn btn-primary btn-sm" download>Download</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state glass-panel span-full">
+        <h3>No materials available</h3>
+        <p>Your instructors haven't uploaded any study materials yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

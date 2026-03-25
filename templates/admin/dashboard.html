@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+{% block header %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-stats">
+    <div class="stat-card glass-panel">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+            <h3>Total Students</h3>
+            <p class="stat-value">{{ total_students }}</p>
+        </div>
+    </div>
+    <div class="stat-card glass-panel">
+        <div class="stat-icon">📚</div>
+        <div class="stat-info">
+            <h3>Study Materials</h3>
+            <p class="stat-value">{{ total_materials }}</p>
+        </div>
+    </div>
+    <div class="stat-card glass-panel">
+        <div class="stat-icon">📄</div>
+        <div class="stat-info">
+            <h3>Reports Generated</h3>
+            <p class="stat-value">{{ total_reports }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-charts">
+    <div class="chart-container glass-panel">
+        <h3>Overall Student Performance Analytics</h3>
+        <canvas id="performanceChart"></canvas>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const data = {{ chart_data|tojson }};
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Good Performer', 'Average Performer', 'Needs Improvement'],
+                datasets: [{
+                    label: 'Number of Students',
+                    data: data,
+                    backgroundColor: [
+                        'rgba(46, 204, 113, 0.8)', // Green
+                        'rgba(52, 152, 219, 0.8)', // Blue
+                        'rgba(231, 76, 60, 0.8)'   // Red
+                    ],
+                    borderColor: [
+                        'rgba(46, 204, 113, 1)',
+                        'rgba(52, 152, 219, 1)',
+                        'rgba(231, 76, 60, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: 'var(--text-color)'
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

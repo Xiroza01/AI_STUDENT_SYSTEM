@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Students{% endblock %}
+{% block header %}Student Management{% endblock %}
+
+{% block content %}
+<div class="management-container">
+    <div class="action-bar glass-panel">
+        <h2>Add New Student</h2>
+        <form method="post" class="inline-form" action="{{ url_for('admin.manage_students') }}">
+            <div class="form-grid">
+                <!-- Registration Connection -->
+                <div class="form-group span-full">
+                    <label>Link Account:</label>
+                    <select name="user_id" class="form-control">
+                        <option value="">-- Create New Account Below --</option>
+                        {% for user in unlinked_users %}
+                            <option value="{{ user.id }}">{{ user.username }} (ID: {{ user.id }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="new_username">New Username (If no account)</label>
+                    <input type="text" name="new_username" id="new_username" class="form-control" placeholder="Optional">
+                </div>
+                <div class="form-group">
+                    <label for="new_password">New Password</label>
+                    <input type="password" name="new_password" id="new_password" class="form-control" placeholder="Optional">
+                </div>
+                
+                <!-- Student Details -->
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" name="name" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="enrollment_number">Enrollment No *</label>
+                    <input type="text" name="enrollment_number" id="enrollment_number" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="course">Course *</label>
+                    <input type="text" name="course" id="course" class="form-control" required placeholder="e.g. B.Tech CS">
+                </div>
+                <div class="form-group">
+                    <label for="subjects">Subjects *</label>
+                    <input type="text" name="subjects" id="subjects" class="form-control" required placeholder="Comma separated">
+                </div>
+                
+                <!-- Initial Academic Record -->
+                <div class="form-group">
+                    <label for="exam_score">Exam Score (0-100) *</label>
+                    <input type="number" name="exam_score" id="exam_score" class="form-control" required min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="assignment_score">Assignment Score (0-100) *</label>
+                    <input type="number" name="assignment_score" id="assignment_score" class="form-control" required min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="attendance_percentage">Attendance % *</label>
+                    <input type="number" name="attendance_percentage" id="attendance_percentage" class="form-control" required min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="term">Initial Term *</label>
+                    <input type="text" name="term" id="term" class="form-control" required value="Fall 2024">
+                </div>
+            </div>
+            <div class="form-actions mt-3">
+                <button type="submit" class="btn btn-primary">Add Student</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="data-table-container glass-panel mt-4">
+        <h2>Registered Students</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Enrollment</th>
+                    <th>Course</th>
+                    <th>Latest Exam</th>
+                    <th>Attendance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.enrollment_number }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>{{ student.exam_score|default('N/A', true) }}</td>
+                    <td>{{ student.attendance_percentage|default('N/A', true) }}%</td>
+                    <td class="table-actions">
+                        <a href="{{ url_for('reports.student_report', student_id=student.id) }}" class="btn btn-sm btn-info">View Report</a>
+                        <form action="{{ url_for('admin.delete_student', id=student.id) }}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center">No students registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

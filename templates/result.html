@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🎓 AI Student Performance System</h2>
+    <div>
+        <a href="/dashboard" style="color:white;margin-right:15px;">Dashboard</a>
+        <a href="/students" style="color:white;margin-right:15px;">Students</a>
+        <a href="/logout" style="color:red;">Logout</a>
+    </div>
+</div>
+
+<div class="center-card">
+    <div class="card-box">
+        <h2>📊 AI Performance Analysis</h2>
+        <h3>Name: {{ student.name }}</h3>
+        <p><strong>Roll:</strong> {{ student.roll }}</p>
+        <p><strong>Marks:</strong> {{ student.marks }}</p>
+        <p><strong>Attendance:</strong> {{ student.attendance }}%</p>
+
+        <h2 style="color:purple;">
+            Result: {{ student.performance }}
+        </h2>
+
+        <br>
+        <a href="/students">
+            <button class="btn-primary">Back to Students</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

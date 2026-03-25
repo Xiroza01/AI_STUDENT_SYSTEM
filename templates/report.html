@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Performance Report - {{ student.name }}{% endblock %}
+{% block header %}Automated AI Performance Report{% endblock %}
+
+{% block content %}
+<div class="report-container glass-panel">
+    <div class="report-header">
+        <div class="report-title">
+            <h2>{{ student.name }}</h2>
+            <p>Enrollment: {{ student.enrollment_number }} | Course: {{ student.course }}</p>
+        </div>
+        <div class="report-actions">
+            <button onclick="window.print()" class="btn btn-secondary">Print Report</button>
+            <a href="javascript:history.back()" class="btn btn-outline">Back</a>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <h3>Academic Statistics (Latest Term)</h3>
+        <table class="report-table">
+            <tr>
+                <th>Exam Score</th>
+                <td>{{ latest.exam_score }} / 100</td>
+            </tr>
+            <tr>
+                <th>Assignment Score</th>
+                <td>{{ latest.assignment_score }} / 100</td>
+            </tr>
+            <tr>
+                <th>Attendance</th>
+                <td>{{ latest.attendance_percentage }}%</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="report-section ai-analysis-box" style="border-left: 4px solid {{ ai_data.color }};">
+        <h3>AI Performance Category: <span style="color: {{ ai_data.color }}">{{ ai_data.category }}</span></h3>
+        <p><strong>Overall Weighted Score:</strong> {{ ai_data.score }}%</p>
+        <p><strong>General Insight:</strong> {{ ai_data.insights }}</p>
+    </div>
+
+    <div class="report-section">
+        <h3>Behavioral Study Insights</h3>
+        <p class="behavior-text">{{ behavior_analysis }}</p>
+    </div>
+
+    <div class="report-section report-recommendations">
+        <h3>🤖 AI Suggestions for Improvement</h3>
+        <ul>
+            {% for rec in recommendations %}
+                <li>{{ rec }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="report-section">
+        <h3>Performance Trend</h3>
+        <div class="chart-container" style="height: 300px;">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        const trendData = {{ trend|tojson }};
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: trendData.labels,
+                datasets: [{
+                    label: 'Overall Performance Score',
+                    data: trendData.data,
+                    fill: true,
+                    backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                    borderColor: 'rgba(52, 152, 219, 1)',
+                    tension: 0.3,
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(52, 152, 219, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: 'var(--text-color)' }
+                    },
+                    x: {
+                        ticks: { color: 'var(--text-color)' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
+<style>
+    @media print {
+        .sidebar, .top-header, .btn, .report-actions {
+            display: none !important;
+        }
+        .main-content {
+            margin-left: 0 !important;
+            padding: 0 !important;
+        }
+        .report-container {
+            background: white !important;
+            color: black !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+        .ai-analysis-box, .report-section {
+            background: white !important;
+            color: black !important;
+            page-break-inside: avoid;
+        }
+        body {
+            background: white !important;
+        }
+    }
+</style>
+{% endblock %}

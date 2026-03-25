@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+{% block header %}My Performance Dashboard{% endblock %}
+
+{% block content %}
+<div class="student-profile glass-panel mb-4">
+    <div class="profile-header">
+        <h2>{{ student.name }}</h2>
+        <span class="badge badge-primary">{{ student.course }}</span>
+    </div>
+    <div class="profile-details">
+        <p><strong>Enrollment Number:</strong> {{ student.enrollment_number }}</p>
+        <p><strong>Subjects:</strong> {{ student.subjects }}</p>
+    </div>
+</div>
+
+<div class="dashboard-stats mb-4">
+    <div class="stat-card glass-panel">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+            <h3>Latest Exam</h3>
+            <p class="stat-value">{{ record.exam_score|default('N/A', true) }}%</p>
+        </div>
+    </div>
+    <div class="stat-card glass-panel">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <h3>Attendance</h3>
+            <p class="stat-value">{{ record.attendance_percentage|default('N/A', true) }}%</p>
+        </div>
+    </div>
+    <div class="stat-card glass-panel 
+        {% if performance.category == 'Good Performer' %}bg-success-light
+        {% elif performance.category == 'Average Performer' %}bg-warning-light
+        {% elif performance.category == 'Needs Improvement' %}bg-danger-light{% endif %}">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+            <h3>AI Assessment</h3>
+            <p class="stat-value" style="font-size: 1.2rem;">{{ performance.category }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="glass-panel chart-container">
+        <h3>Performance Breakdown</h3>
+        <canvas id="studentChart"></canvas>
+    </div>
+    
+    <div class="glass-panel ai-insights">
+        <h3>🤖 AI Suggestions for Improvement</h3>
+        <ul class="suggestion-list">
+            {% for suggestion in performance.suggestions %}
+                <li>{{ suggestion }}</li>
+            {% else %}
+                <li>Keep up the good work!</li>
+            {% endfor %}
+        </ul>
+        <div class="mt-4 text-center">
+            <a href="{{ url_for('reports.my_report') }}" class="btn btn-secondary">Download Full AI Report</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if(document.getElementById('studentChart')){
+            const ctx = document.getElementById('studentChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Exam Score', 'Assignment Score', 'Attendance'],
+                    datasets: [{
+                        label: 'Current Term Performance (%)',
+                        data: [
+                            {{ record.exam_score|default(0, true) }},
+                            {{ record.assignment_score|default(0, true) }},
+                            {{ record.attendance_percentage|default(0, true) }}
+                        ],
+                        backgroundColor: [
+                            'rgba(52, 152, 219, 0.7)',
+                            'rgba(155, 89, 182, 0.7)',
+                            'rgba(46, 204, 113, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(52, 152, 219, 1)',
+                            'rgba(155, 89, 182, 1)',
+                            'rgba(46, 204, 113, 1)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'var(--text-color)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: 'var(--text-color)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

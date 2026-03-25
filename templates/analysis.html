@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Performance Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="top-header">
+    🤖 AI Performance Analysis
+</header>
+
+<div class="login-container">
+    <div class="login-card" style="width: 900px;">
+        <h2>📊 AI Student Performance Report</h2>
+
+        <table border="1" width="100%" cellpadding="10" style="margin-top:20px; border-collapse: collapse;">
+            <tr style="background-color:#4361ee; color:white;">
+                <th>Name</th>
+                <th>Marks</th>
+                <th>Attendance</th>
+                <th>AI Prediction</th>
+            </tr>
+
+            {% for student in students %}
+            <tr>
+                <td>{{ student[1] }}</td>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[3] }}%</td>
+                <td>
+                    {% if student[2] >= 75 and student[3] >= 75 %}
+                        🟢 Excellent
+                    {% elif student[2] >= 50 %}
+                        🟡 Average
+                    {% else %}
+                        🔴 Needs Improvement
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <br>
+        <a href="/dashboard">
+            <button>⬅ Back to Dashboard</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

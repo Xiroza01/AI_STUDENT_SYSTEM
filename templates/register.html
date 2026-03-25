@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - AI Student System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🎓 AI Student Performance System</h2>
+</div>
+
+<div class="center-card">
+    <div class="card-box">
+        <h2>📝 Create Account</h2>
+        <p>Register to access AI Dashboard</p>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+
+        <br>
+        <a href="/">🔙 Back to Login</a>
+    </div>
+</div>
+
+</body>
+</html>

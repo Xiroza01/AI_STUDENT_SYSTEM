@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart AI Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="top-header">
+    🎓 AI Student Performance System
+</header>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>🤖 Smart AI Login</h2>
+        <p class="subtitle">AI-Based Student Performance Analysis</p>
+
+        <form method="POST" action="/login">
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit">Login to Dashboard</button>
+        </form>
+
+        <p style="margin-top:15px;">
+            New User? <a href="/register">Create Account</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
